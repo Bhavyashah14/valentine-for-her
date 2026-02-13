@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine for Bhavssss 💖</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', cursive;
+            text-align: center;
+            background: linear-gradient(135deg, #ffb6c1, #ff4da6);
+            overflow: hidden;
+            /* Prevent scrolling on mobile */
+            touch-action: manipulation;
+        }
+
+        .container {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+            gap: 15px;
+            /* Reduced gap slightly to fit everything */
+        }
+
+        /* BIG HEART SYMBOL */
+        .big-heart {
+            font-size: 60px;
+            animation: pulse 1.5s infinite;
+            margin-bottom: 5px;
+        }
+
+        /* Glowing name */
+        .glow {
+            font-size: 2.5rem;
+            color: white;
+            animation: glow 2s infinite alternate;
+            margin: 0;
+            text-shadow: 0 0 10px #fff;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px #fff;
+            }
+
+            to {
+                text-shadow: 0 0 40px #ff0033;
+            }
+        }
+
+        h1,
+        h2,
+        p {
+            color: white;
+            margin: 5px;
+            /* Reduced margins to save space */
+            z-index: 10;
+            position: relative;
+        }
+
+        /* Typing Effect */
+        .typing {
+            font-size: 1.5rem;
+            border-right: 3px solid white;
+            white-space: nowrap;
+            overflow: hidden;
+            width: 0;
+            animation: typing 3s steps(40, end) forwards;
+        }
+
+        @keyframes typing {
+            to {
+                width: 100%;
+            }
+        }
+
+        /* Heart Button */
+        .heart-btn {
+            width: 100px;
+            height: 100px;
+            background: red;
+            transform: rotate(-45deg);
+            position: relative;
+            animation: pulse 1s infinite;
+            cursor: pointer;
+
+            /* Spacing fix from previous step */
+            margin-top: 60px;
+            margin-bottom: 40px;
+            transition: transform 0.3s;
+        }
+
+        .heart-btn:before,
+        .heart-btn:after {
+            content: "";
+            width: 100px;
+            height: 100px;
+            background: red;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .heart-btn:before {
+            top: -50px;
+            left: 0;
+        }
+
+        .heart-btn:after {
+            left: 50px;
+            top: 0;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: rotate(-45deg) scale(1);
+            }
+
+            50% {
+                transform: rotate(-45deg) scale(1.1);
+            }
+
+            100% {
+                transform: rotate(-45deg) scale(1);
+            }
+        }
+
+        /* Standard Buttons */
+        button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #ff4da6;
+            cursor: pointer;
+            background: white;
+            margin: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s;
+            z-index: 1001;
+            /* Ensure button is on top of confetti */
+            position: relative;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            background-color: #ffe6f2;
+        }
+
+        /* --- IMAGE FIX FOR PAGE 3 --- */
+        img {
+            width: auto;
+            /* Let width adjust automatically */
+            max-width: 90%;
+            /* Don't let it overflow width */
+            max-height: 50vh;
+            /* LIMIT HEIGHT: Keeps button visible! */
+            border-radius: 20px;
+            box-shadow: 0 0 20px white;
+            margin: 10px 0;
+            object-fit: contain;
+            /* Ensures image doesn't get distorted */
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            top: -10px;
+            width: 10px;
+            height: 10px;
+            animation: fall 3s linear infinite;
+            z-index: 100;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(720deg);
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .secret {
+            max-width: 700px;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 15px;
+            overflow-y: auto;
+            max-height: 60vh;
+            /* Scroll text if it's too long */
+        }
+
+        @media(max-width:600px) {
+            .glow {
+                font-size: 2rem;
+            }
+
+            .secret {
+                font-size: 1rem;
+                padding: 15px;
+            }
+
+            .heart-btn {
+                width: 80px;
+                height: 80px;
+                margin-top: 50px;
+            }
+
+            .heart-btn:before,
+            .heart-btn:after {
+                width: 80px;
+                height: 80px;
+            }
+
+            .heart-btn:before {
+                top: -40px;
+            }
+
+            .heart-btn:after {
+                left: 40px;
+            }
+
+            /* On mobile, shrink image even more to fit button */
+            img {
+                max-height: 40vh;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="romantic.mp3" type="audio/mp3">
+    </audio>
+
+    <!-- PAGE 1 -->
+    <div class="container" id="page1">
+        <div class="big-heart">❤️</div>
+        <h1 class="glow">A Proposal from Bhavssss</h1>
+        <h2>If you love me so so so much 💖</h2>
+        <h2>Press the heart 👇</h2>
+        <div class="heart-btn" onclick="showProposal()"></div>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="container hidden" id="page2">
+        <img src="photo1.jpeg" alt="Couple Photo">
+        <h1 class="typing">Will You Be My Valentine for 2026 miss jain? 💘</h1>
+        <div>
+            <button onclick="finalPage()">Yesssss 💕</button>
+            <button onclick="finalPage()">Helll Yessss 😍</button>
+        </div>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div class="container hidden" id="page3">
+        <!-- Removed big heart here to save space for the image -->
+        <h1 style="font-size: 1.8rem;">🎉 Yayyy! You Are Been Successfully enrolled to be my Valentine! 🎉</h1>
+        <img src="photo32.jpeg" alt="Happy Photo">
+        <button onclick="secret()">💌 Secret Message For You</button>
+    </div>
+
+    <!-- PAGE 4 SECRET -->
+    <div class="container hidden" id="page4">
+        <div class="big-heart">❤️</div>
+        <h1 class="glow">My Love Letter For You 💌</h1>
+
+        <div class="secret">
+            <p>1. I love you because you make my ordinary days feel magical.</p>
+            <p>2. Your smile is my favorite place to live.</p>
+            <p>3. You understand me even when I don’t speak.</p>
+            <p>4. You support my dreams like they are your own.</p>
+            <p>5. You bring peace to my chaos.</p>
+            <p>6. Every moment with you feels special.</p>
+            <p>7. You inspire me to become a better person.</p>
+            <p>8. Your love gives me strength on hard days.</p>
+            <p>9. I feel safe, happy, and complete with you.</p>
+            <p>10. And most importantly — I love you because you are YOU ❤️</p>
+            <br>
+            <h3>I promise to love you forever.</h3>
+        </div>
+    </div>
+
+    <script>
+        function showProposal() {
+            var music = document.getElementById("bgMusic");
+            music.play().catch(error => console.log("Audio play failed: ", error));
+
+            document.getElementById("page1").classList.add("hidden");
+            document.getElementById("page2").classList.remove("hidden");
+        }
+
+        function finalPage() {
+            document.getElementById("page2").classList.add("hidden");
+            document.getElementById("page3").classList.remove("hidden");
+            startConfetti();
+        }
+
+        function secret() {
+            document.getElementById("page3").classList.add("hidden");
+            document.getElementById("page4").classList.remove("hidden");
+        }
+
+        function startConfetti() {
+            for (let i = 0; i < 150; i++) {
+                let c = document.createElement("div");
+                c.className = "confetti";
+                c.style.left = Math.random() * 100 + "vw";
+                c.style.animationDuration = (Math.random() * 2 + 2) + "s";
+                c.style.backgroundColor = "hsl(" + Math.random() * 360 + ",100%,70%)";
+                document.body.appendChild(c);
+            }
+        }
+
+        /* Floating hearts background */
+        setInterval(() => {
+            let h = document.createElement("div");
+            h.innerHTML = "💖";
+            h.style.position = "fixed";
+            h.style.left = Math.random() * 100 + "vw";
+            h.style.top = "105vh";
+            h.style.fontSize = (Math.random() * 20 + 20) + "px";
+            h.style.animation = "float 6s linear forwards";
+            h.style.zIndex = "-1";
+            document.body.appendChild(h);
+            setTimeout(() => { h.remove(); }, 6000);
+        }, 500);
+
+        const styleSheet = document.createElement("style");
+        styleSheet.innerText = `
+            @keyframes float {
+                to { transform: translateY(-120vh); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+    </script>
+
+</body>
+
+</html>
